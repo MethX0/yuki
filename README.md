@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/sakura-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/sakura-light.svg" />
-  <img alt="桜 Sakura" src="./assets/sakura-dark.svg" width="340" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/yuki-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/yuki-light.svg" />
+  <img alt="雪 YUKI" src="./assets/yuki-dark.svg" width="340" />
 </picture>
 
 <h3>All-in-One Windows Gaming Optimizer, Network Tuner<br>& System Cleaner</h3>
@@ -28,7 +28,7 @@
     <a href="#-documentation">What It Does</a> ·
     <a href="#-compatibility">Compatibility</a> ·
     <a href="#-safety">Safety</a> ·
-    <a href="https://github.com/MethX0/meth-optimizer/blob/main/MethOptimizer.ps1">Source</a>
+    <a href="https://github.com/MethX0/yuki/blob/main/MethOptimizer.ps1">Source</a>
   </sub>
 </p>
 
@@ -36,17 +36,17 @@
 
 ---
 
-### 桜 Quick Start
+### 雪 Quick Start
 
 Open **PowerShell as Administrator** (`Win + X`) and paste — no `.cmd` or manual downloads needed:
 
 ```powershell
-$p="$env:TEMP\MethOptimizer.ps1"; Invoke-WebRequest "https://raw.githubusercontent.com/MethX0/meth-optimizer/main/MethOptimizer.ps1" -OutFile $p -UseBasicParsing; powershell -NoProfile -ExecutionPolicy Bypass -File $p
+$p="$env:TEMP\MethOptimizer.ps1"; Invoke-WebRequest "https://raw.githubusercontent.com/MethX0/yuki/main/MethOptimizer.ps1" -OutFile $p -UseBasicParsing; powershell -NoProfile -ExecutionPolicy Bypass -File $p
 ```
 
 ---
 
-### 桜 Modes
+### 雪 Modes
 
 | Mode | Admin | Changes PC | Purpose |
 | :--- | :---: | :---: | :--- |
@@ -61,24 +61,24 @@ $p="$env:TEMP\MethOptimizer.ps1"; Invoke-WebRequest "https://raw.githubuserconte
 
 **Safe automatic (`-AutoSafe`):**
 ```powershell
-$p="$env:TEMP\MethOptimizer.ps1"; Invoke-WebRequest "https://raw.githubusercontent.com/MethX0/meth-optimizer/main/MethOptimizer.ps1" -OutFile $p -UseBasicParsing; powershell -NoProfile -ExecutionPolicy Bypass -File $p -AutoSafe
+$p="$env:TEMP\MethOptimizer.ps1"; Invoke-WebRequest "https://raw.githubusercontent.com/MethX0/yuki/main/MethOptimizer.ps1" -OutFile $p -UseBasicParsing; powershell -NoProfile -ExecutionPolicy Bypass -File $p -AutoSafe
 ```
 
 **Read-only benchmark & audit (`-BenchOnly`):**
 ```powershell
-$p="$env:TEMP\MethOptimizer.ps1"; Invoke-WebRequest "https://raw.githubusercontent.com/MethX0/meth-optimizer/main/MethOptimizer.ps1" -OutFile $p -UseBasicParsing; powershell -NoProfile -ExecutionPolicy Bypass -File $p -BenchOnly
+$p="$env:TEMP\MethOptimizer.ps1"; Invoke-WebRequest "https://raw.githubusercontent.com/MethX0/yuki/main/MethOptimizer.ps1" -OutFile $p -UseBasicParsing; powershell -NoProfile -ExecutionPolicy Bypass -File $p -BenchOnly
 ```
 
 **Revert changes (`-Revert`):**
 ```powershell
-$p="$env:TEMP\MethOptimizer.ps1"; if (-not (Test-Path $p)) { Invoke-WebRequest "https://raw.githubusercontent.com/MethX0/meth-optimizer/main/MethOptimizer.ps1" -OutFile $p -UseBasicParsing }; powershell -NoProfile -ExecutionPolicy Bypass -File $p -Revert
+$p="$env:TEMP\MethOptimizer.ps1"; if (-not (Test-Path $p)) { Invoke-WebRequest "https://raw.githubusercontent.com/MethX0/yuki/main/MethOptimizer.ps1" -OutFile $p -UseBasicParsing }; powershell -NoProfile -ExecutionPolicy Bypass -File $p -Revert
 ```
 
 </details>
 
 ---
 
-### 桜 Documentation
+### 雪 Documentation
 
 <details>
 <summary><b>Everything <code>MethOptimizer.ps1</code> does (click to expand)</b></summary>
@@ -142,5 +142,5 @@ PowerShell 5.1 can mis-decode UTF-8 box-drawing characters or choke on UTF-8 BOM
 ---
 
 <div align="center">
-  <sub>MIT License · 桜 · Made by <b>methish</b></sub>
+  <sub>MIT License · 雪 · Made by <b>methish</b></sub>
 </div>
