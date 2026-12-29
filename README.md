@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/logo-light.svg" />
-  <img alt="桜 Sakura" src="./assets/logo-dark.svg" width="340" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/sakura-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/sakura-light.svg" />
+  <img alt="桜 Sakura" src="./assets/sakura-dark.svg" width="340" />
 </picture>
 
 <h3>All-in-One Windows Gaming Optimizer, Network Tuner<br>& System Cleaner</h3>
@@ -12,7 +12,7 @@
   <img alt="Version" src="https://img.shields.io/badge/Version-v1.0-FF85A2?style=flat-square&labelColor=231f28" />
   <img alt="PowerShell" src="https://img.shields.io/badge/PowerShell-5.1%2B-FFB7C5?style=flat-square&labelColor=231f28" />
   <img alt="Dependencies" src="https://img.shields.io/badge/Dependencies-Zero-FFD6E0?style=flat-square&labelColor=231f28" />
-  <img alt="Reversible" src="https://img.shields.io/badge/Revert--Revert-8CE0B5?style=flat-square&labelColor=231f28" />
+  <img alt="Reversible" src="https://img.shields.io/badge/Reversible-Yes-8CE0B5?style=flat-square&labelColor=231f28" />
   <br>
   <img alt="OS" src="https://img.shields.io/badge/OS-Windows%2010%20%7C%2011%20x64-3a3342?style=flat-square&labelColor=231f28" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-AMD%20%7C%20Intel-3a3342?style=flat-square&labelColor=231f28" />
