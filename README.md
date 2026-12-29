@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/logo-light.svg" />
-  <img alt="桜 Meth" src="./assets/logo-dark.svg" width="380" />
+  <img alt="桜 Sakura" src="./assets/logo-dark.svg" width="340" />
 </picture>
 
 <h3>All-in-One Windows Gaming Optimizer, Network Tuner<br>& System Cleaner</h3>
