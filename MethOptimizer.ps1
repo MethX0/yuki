@@ -120,12 +120,16 @@ if ($Revert) {
     Remove-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling" -Name "PowerThrottlingOff" -ErrorAction SilentlyContinue
     Remove-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" -Name "GlobalTimerResolutionRequests" -ErrorAction SilentlyContinue
     Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" -Name "DisablePagingExecutive" -Value 0 -Type DWord
-    Enable-MMAgent -PageCombining -ErrorAction SilentlyContinue
+    Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control" -Name "SvcHostSplitThresholdInKB" -Value 3670016 -Type DWord
+    Enable-MMAgent -MemoryCompression -PageCombining -ErrorAction SilentlyContinue
     bcdedit /deletevalue disabledynamictick 2>$null | Out-Null
     fsutil behavior set disablelastaccess 2 | Out-Null
     fsutil behavior set memoryusage 1 | Out-Null
 
     Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" -Name "GlobalUserDisabled" -Value 0 -Type DWord
+    Remove-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" -Name "LetAppsRunInBackground" -ErrorAction SilentlyContinue
+    Remove-ItemProperty -Path "HKCU:\Software\Policies\Microsoft\Windows\Explorer" -Name "DisableSearchBoxSuggestions" -ErrorAction SilentlyContinue
+    Remove-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -Name "DisableWindowsConsumerFeatures" -ErrorAction SilentlyContinue
     Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" -Name "EnableTransparency" -Value 1 -Type DWord
     Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "TaskbarAnimations" -Value 1 -Type DWord
     Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "TaskbarDa" -Value 1 -Type DWord
@@ -398,9 +402,13 @@ if ($dgCheck -and $dgCheck.VirtualizationBasedSecurityStatus -eq 2) {
     Write-Sakura "  [PASS] VBS/HVCI desactivado (maximo rendimiento de CPU/FPS)." "Light"
 }
 
-# 6. Cable de red check (100 Mbps bottleneck)
+# 6. Cable de red check (100 Mbps bottleneck) & Pagefile safety check
 if ($primNic -and $primNic.LinkSpeed -match '^100\s*Mbps') {
     Write-Sakura "  [WARN] Enlace de red negociado a 100 Mbps. Revisa cable Cat5e/Cat6 o puerto del router si tu ISP >100 Mbps." "Deep"
+}
+$pfActive = @(Get-CimInstance Win32_PageFileUsage -ErrorAction SilentlyContinue)
+if ($pfActive.Count -eq 0) {
+    Write-Sakura "  [WARN] Archivo de paginacion (pagefile.sys) desactivado. Se recomienda 'Administrado por el sistema' para evitar cierres." "Deep"
 }
 
 # 7. Mini-Benchmark Rapido (CPU + Memoria + Disco C: en ~1s)
@@ -581,10 +589,27 @@ if (Test-Path $gamesProfile) {
 }
 Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl" -Name "Win32PrioritySeparation" -Value 38 -Type DWord
 
+$memMgrPath = "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management"
+Set-ItemProperty -Path $memMgrPath -Name "LargeSystemCache" -Value 0 -Type DWord
+Set-ItemProperty -Path $memMgrPath -Name "ClearPageFileAtShutdown" -Value 0 -Type DWord
 if ($ramGB -ge 12) {
-    Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" -Name "DisablePagingExecutive" -Value 1 -Type DWord
+    Set-ItemProperty -Path $memMgrPath -Name "DisablePagingExecutive" -Value 1 -Type DWord
+} else {
+    Set-ItemProperty -Path $memMgrPath -Name "DisablePagingExecutive" -Value 0 -Type DWord
+}
+
+# Consolidar instancias de svchost.exe segun RAM instalada (reduce working set y handles)
+$ramKB = [uint32]([math]::Floor($cs.TotalPhysicalMemory / 1KB))
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control" -Name "SvcHostSplitThresholdInKB" -Value $ramKB -Type DWord
+
+# Compresion de memoria calibrada segun capacidad instalada; PageCombining OFF (reduce picos DPC)
+if ($ramGB -lt 24) {
+    Enable-MMAgent -MemoryCompression -ErrorAction SilentlyContinue
+} else {
+    Disable-MMAgent -MemoryCompression -ErrorAction SilentlyContinue
 }
 Disable-MMAgent -PageCombining -ErrorAction SilentlyContinue
+
 fsutil behavior set DisableDeleteNotify 0 | Out-Null
 fsutil behavior set disablelastaccess 1 | Out-Null
 fsutil behavior set disable8dot3 1 | Out-Null
@@ -623,6 +648,12 @@ Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR" -Name
 
 New-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" -Force | Out-Null
 Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" -Name "GlobalUserDisabled" -Value 1 -Type DWord
+New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" -Force | Out-Null
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" -Name "LetAppsRunInBackground" -Value 2 -Type DWord
+New-Item -Path "HKCU:\Software\Policies\Microsoft\Windows\Explorer" -Force | Out-Null
+Set-ItemProperty -Path "HKCU:\Software\Policies\Microsoft\Windows\Explorer" -Name "DisableSearchBoxSuggestions" -Value 1 -Type DWord
+New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -Force | Out-Null
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -Name "DisableWindowsConsumerFeatures" -Value 1 -Type DWord
 Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" -Name "EnableTransparency" -Value 0 -Type DWord
 Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "TaskbarAnimations" -Value 0 -Type DWord
 Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "TaskbarDa" -Value 0 -Type DWord
@@ -775,6 +806,9 @@ foreach ($t in $telemetryTasks) {
     }
 }
 Get-ScheduledTask -TaskPath "\Microsoft\Windows\Feedback\Siuf\*" -ErrorAction SilentlyContinue | ForEach-Object {
+    Disable-ScheduledTask -TaskPath $_.TaskPath -TaskName $_.TaskName | Out-Null
+}
+Get-ScheduledTask -TaskPath "\Microsoft\Windows\MemoryDiagnostic\*" -ErrorAction SilentlyContinue | ForEach-Object {
     Disable-ScheduledTask -TaskPath $_.TaskPath -TaskName $_.TaskName | Out-Null
 }
 foreach ($al in @("AutoLogger-Diagtrack-Listener", "SQMLogger")) {
