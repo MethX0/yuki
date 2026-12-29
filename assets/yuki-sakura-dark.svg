@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" width="360" height="72" role="img" aria-label="桜 YUKI">
+  <!-- Minimal geometric seal mark (KBDfans-inspired) -->
+  <rect x="64" y="12" width="48" height="48" rx="4" fill="#FFB7C5"/>
+  <text x="88" y="47" text-anchor="middle" font-family="'Yu Gothic', 'Meiryo', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif" font-size="30" font-weight="700" fill="#141216">桜</text>
+  <!-- Clean minimal wordmark -->
+  <text x="132" y="44" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="8" fill="#F4F1F2">YUKI</text>
+  <text x="134" y="59" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" letter-spacing="3.6" fill="#FFB7C5" opacity="0.88">WINDOWS OPTIMIZER</text>
+</svg>
