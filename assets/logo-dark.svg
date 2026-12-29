@@ -1,22 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="420" height="96" role="img" aria-label="桜 Meth">
-  <defs>
-    <linearGradient id="sakuraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFD6E0"/>
-      <stop offset="55%" stop-color="#FFB7C5"/>
-      <stop offset="100%" stop-color="#FF85A2"/>
-    </linearGradient>
-  </defs>
-  <!-- Subtle sakura hanko/seal frame -->
-  <rect x="64" y="12" width="72" height="72" rx="18" fill="none" stroke="url(#sakuraGrad)" stroke-width="2.5" opacity="0.9"/>
-  <rect x="70" y="18" width="60" height="60" rx="13" fill="#FFB7C5" opacity="0.12"/>
-  <!-- Small floating petal accents -->
-  <circle cx="52" cy="24" r="2.2" fill="#FFD6E0" opacity="0.7"/>
-  <circle cx="46" cy="36" r="1.4" fill="#FF85A2" opacity="0.6"/>
-  <circle cx="145" cy="76" r="1.8" fill="#FFB7C5" opacity="0.6"/>
-  <!-- Sakura Kanji -->
-  <text x="100" y="64" text-anchor="middle" font-family="'Yu Gothic', 'Meiryo', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif" font-size="44" font-weight="700" fill="url(#sakuraGrad)">桜</text>
-  <!-- Brand Wordmark -->
-  <text x="158" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5" fill="#F6F2F4">Meth</text>
-  <!-- Subtle subtitle -->
-  <text x="160" y="84" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="3.2" fill="#FFB7C5" opacity="0.9">SAKURA EDITION</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" width="360" height="72" role="img" aria-label="桜 SAKURA">
+  <!-- Minimal geometric seal mark (KBDfans-inspired) -->
+  <rect x="44" y="12" width="48" height="48" rx="4" fill="#FFB7C5"/>
+  <text x="68" y="47" text-anchor="middle" font-family="'Yu Gothic', 'Meiryo', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif" font-size="30" font-weight="700" fill="#141216">桜</text>
+  <!-- Clean minimal wordmark -->
+  <text x="110" y="44" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="6" fill="#F4F1F2">SAKURA</text>
+  <text x="112" y="59" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" letter-spacing="3.8" fill="#FFB7C5" opacity="0.88">WINDOWS OPTIMIZER</text>
 </svg>
