@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/yuki-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/yuki-light.svg" />
-  <img alt="雪 YUKI" src="./assets/yuki-dark.svg" width="340" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/yuki-sakura-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/yuki-sakura-light.svg" />
+  <img alt="桜 YUKI" src="./assets/yuki-sakura-dark.svg" width="340" />
 </picture>
 
 <h3>All-in-One Windows Gaming Optimizer, Network Tuner<br>& System Cleaner</h3>
@@ -23,11 +23,11 @@
 
 <p>
   <sub>
-    <a href="#-quick-start">Quick Start</a> ·
-    <a href="#-modes">Modes</a> ·
-    <a href="#-documentation">What It Does</a> ·
-    <a href="#-compatibility">Compatibility</a> ·
-    <a href="#-safety">Safety</a> ·
+    <a href="#quick-start">Quick Start</a> ·
+    <a href="#modes">Modes</a> ·
+    <a href="#documentation">What It Does</a> ·
+    <a href="#compatibility">Compatibility</a> ·
+    <a href="#safety">Safety</a> ·
     <a href="https://github.com/MethX0/yuki/blob/main/MethOptimizer.ps1">Source</a>
   </sub>
 </p>
@@ -36,7 +36,7 @@
 
 ---
 
-### 雪 Quick Start
+### Quick Start
 
 Open **PowerShell as Administrator** (`Win + X`) and paste — no `.cmd` or manual downloads needed:
 
@@ -46,7 +46,7 @@ $p="$env:TEMP\MethOptimizer.ps1"; Invoke-WebRequest "https://raw.githubuserconte
 
 ---
 
-### 雪 Modes
+### Modes
 
 | Mode | Admin | Changes PC | Purpose |
 | :--- | :---: | :---: | :--- |
@@ -78,7 +78,7 @@ $p="$env:TEMP\MethOptimizer.ps1"; if (-not (Test-Path $p)) { Invoke-WebRequest "
 
 ---
 
-### 雪 Documentation
+### Documentation
 
 <details>
 <summary><b>Everything <code>MethOptimizer.ps1</code> does (click to expand)</b></summary>
@@ -103,7 +103,7 @@ $p="$env:TEMP\MethOptimizer.ps1"; if (-not (Test-Path $p)) { Invoke-WebRequest "
 
 </details>
 
-<details id="-compatibility">
+<details id="compatibility">
 <summary><b>Compatibility & Requirements</b></summary>
 <br>
 
@@ -119,7 +119,7 @@ $p="$env:TEMP\MethOptimizer.ps1"; if (-not (Test-Path $p)) { Invoke-WebRequest "
 
 </details>
 
-<details id="-safety">
+<details id="safety">
 <summary><b>What it never touches</b></summary>
 <br>
 
@@ -142,5 +142,5 @@ PowerShell 5.1 can mis-decode UTF-8 box-drawing characters or choke on UTF-8 BOM
 ---
 
 <div align="center">
-  <sub>MIT License · 雪 · Made by <b>methish</b></sub>
+  <sub>MIT License · Made by <b>methish</b></sub>
 </div>
