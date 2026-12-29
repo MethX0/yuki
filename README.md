@@ -61,24 +61,6 @@ $p="$env:TEMP\MethOptimizer.ps1"; if (-not (Test-Path $p)) { Invoke-WebRequest "
 
 ---
 
-### Preview
-
-```text
-  ███╗   ███╗███████╗████████╗██╗  ██╗   User@Host : user@PC (Desktop)
-  ████╗ ████║██╔════╝╚══██╔══╝██║  ██║   OS        : Windows 11 Pro (Build 26300)
-  ██╔████╔██║█████╗     ██║   ███████║   Board     : Gigabyte B650 GAMING X AX (BIOS FB4)
-  ██║╚██╔╝██║██╔══╝     ██║   ██╔══██║   CPU       : AMD Ryzen 5 7500F (6C/12T)
-  ██║ ╚═╝ ██║███████╗   ██║   ██║  ██║   GPU       : NVIDIA GeForce RTX 5060
-  ╚═╝     ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝   Display   : 1920x1080 @ 200Hz (Max: 200Hz)
-          ✿ sakura edition ✿             Memory    : 15.6 GB (2x8GB @ 6000 MT/s)
-             by  methish                 Disk C:   : Samsung SSD 990 PRO 1TB [SSD]
-                                         Network   : Ethernet | 1 Gbps | MTU 1492 | DNS 1.1.1.1
-                                         Ping      : 1.1.1.1: 34.2 ms (jitter 1 ms) | Router: 1 ms
-                                         ISP Speed : 142.3 Mbps (Cloudflare Live Stream)
-```
-
----
-
 ### Documentation
 
 <details>
